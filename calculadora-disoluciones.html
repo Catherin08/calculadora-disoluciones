@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Disoluciones Líquidas</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 25px;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        .description {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            padding: 15px;
+            background-color: #ebf5fb;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .units-row {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .units-row input {
+            flex: 2;
+        }
+        
+        .units-row select {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            background-color: #f8f9fa;
+            height: 48px;
+        }
+        
+        input:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+        
+        .btn-calculate {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-calculate:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-calculate:active {
+            transform: translateY(1px);
+        }
+        
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            text-align: center;
+            display: none;
+            border-left: 4px solid #27ae60;
+        }
+        
+        .result h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .result-content {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .result-item {
+            padding: 15px;
+            background-color: white;
+            border-radius: 8px;
+            border: 2px solid #e8f5e8;
+        }
+        
+        .result-label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .result-value {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #27ae60;
+        }
+        
+        .measurement-note {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+            text-align: left;
+        }
+        
+        .instructions h4 {
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 8px;
+            padding-left: 5px;
+        }
+        
+        .probeta-info {
+            margin-top: 15px;
+            padding: 12px;
+            background-color: #e8f4fd;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+            font-size: 0.85rem;
+        }
+        
+        .conversion-table {
+            margin-top: 25px;
+            padding: 15px;
+            background-color: #fff8e1;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+        }
+        
+        .conversion-table h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .conversion-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            font-size: 0.85rem;
+        }
+        
+        .conversion-item {
+            padding: 8px;
+            background-color: white;
+            border-radius: 5px;
+            text-align: center;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: #95a5a6;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .conversion-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .units-row {
+                flex-direction: column;
+            }
+            
+            .units-row input,
+            .units-row select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Disoluciones Líquidas</h1>
+        <div class="subtitle">Para detergentes, insecticidas y productos líquidos</div>
+        
+        <div class="description">
+            Calcula la cantidad exacta de producto para preparar tus disoluciones
+        </div>
+        
+        <div class="input-group">
+            <label for="volume">Volumen final de la disolución:</label>
+            <div class="units-row">
+                <input type="number" id="volume" min="0" step="0.1" placeholder="Ej: 10">
+                <select id="volumeUnit">
+                    <option value="L">Litros</option>
+                    <option value="mL">Mililitros</option>
+                    <option value="gal">Galones</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="input-group">
+            <label for="percentage">Porcentaje de concentración (%):</label>
+            <input type="number" id="percentage" min="0" max="100" step="0.1" placeholder="Ej: 5">
+        </div>
+        
+        <button class="btn-calculate" id="calculateBtn">Calcular Cantidad de Producto</button>
+        
+        <div class="result" id="result">
+            <h3>✅ Cantidad de producto necesaria:</h3>
+            <div class="result-content">
+                <div class="result-item">
+                    <div class="result-label">PRODUCTO A UTILIZAR</div>
+                    <div class="result-value" id="productAmount">0.0 mL</div>
+                    <div class="measurement-note" id="measurementNote">Medir con probeta graduada</div>
+                </div>
+                <div class="result-item">
+                    <div class="result-label">VOLUMEN FINAL A PREPARAR</div>
+                    <div class="result-value" id="finalVolume">0.0 mL</div>
+                </div>
+            </div>
+            
+            <div class="instructions">
+                <h4>📋 Instrucciones para preparar:</h4>
+                <ol>
+                    <li>Medir <strong id="measuredProduct">0.0 mL</strong> del producto concentrado usando una probeta</li>
+                    <li>Verter en un recipiente limpio y graduado</li>
+                    <li>Completar con agua hasta medir <strong id="measuredFinalVolume">0.0 mL</strong></li>
+                    <li>Mezclar completamente hasta homogeneizar</li>
+                    
+                </ol>
+            </div>
+            
+            <div class="probeta-info">
+                💡 <strong>Nota:</strong> Use probeta graduada para medir volúmenes pequeños con precisión. 
+                Para volúmenes mayores a 1 Litro, puede usar recipientes graduados.
+            </div>
+        </div>
+        
+        <div class="conversion-table">
+            <h4>🔢 Equivalencias útiles:</h4>
+            <div class="conversion-grid">
+                <div class="conversion-item">1 Litro = 1000 Mililitros</div>
+                <div class="conversion-item">1 Galón = 3.785 Litros</div>
+                <div class="conversion-item">1 Galón = 3785 Mililitros</div>
+                <div class="conversion-item">1 Litro = 0.264 Galones</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>Escanea el código QR para acceder a esta calculadora desde tu móvil</p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const calculateBtn = document.getElementById('calculateBtn');
+            const volumeInput = document.getElementById('volume');
+            const volumeUnitSelect = document.getElementById('volumeUnit');
+            const percentageInput = document.getElementById('percentage');
+            const resultDiv = document.getElementById('result');
+            const productAmount = document.getElementById('productAmount');
+            const finalVolume = document.getElementById('finalVolume');
+            const measuredProduct = document.getElementById('measuredProduct');
+            const measuredFinalVolume = document.getElementById('measuredFinalVolume');
+            const measurementNote = document.getElementById('measurementNote');
+            
+            // Configurar valores por defecto
+            volumeInput.value = '10';
+            percentageInput.value = '5';
+            
+            calculateBtn.addEventListener('click', function() {
+                // Obtener valores de los inputs
+                const volume = parseFloat(volumeInput.value);
+                const volumeUnit = volumeUnitSelect.value;
+                const percentage = parseFloat(percentageInput.value);
+                
+                // Validar entradas
+                if (isNaN(volume) || volume <= 0) {
+                    alert('Por favor, ingresa un volumen válido mayor a 0.');
+                    return;
+                }
+                
+                if (isNaN(percentage) || percentage < 0 || percentage > 100) {
+                    alert('Por favor, ingresa un porcentaje válido entre 0 y 100.');
+                    return;
+                }
+                
+                // Convertir volumen a mililitros para cálculos
+                let volumeInMl;
+                switch(volumeUnit) {
+                    case 'L':
+                        volumeInMl = volume * 1000;
+                        break;
+                    case 'gal':
+                        volumeInMl = volume * 3785;
+                        break;
+                    default: // mL
+                        volumeInMl = volume;
+                }
+                
+                // Calcular cantidad de producto en mL
+                const productMl = (volumeInMl * percentage) / 100;
+                
+                // Formatear resultados para mostrar en mL o L según convenga
+                function formatVolume(ml) {
+                    if (ml >= 1000) {
+                        return `${(ml / 1000).toFixed(1)} Litros`;
+                    } else if (ml >= 1) {
+                        return `${ml.toFixed(1)} Mililitros`;
+                    } else {
+                        return `${ml.toFixed(2)} Mililitros`;
+                    }
+                }
+                
+                function formatProductVolume(ml) {
+                    if (ml >= 1000) {
+                        return `${(ml / 1000).toFixed(2)} Litros`;
+                    } else if (ml >= 10) {
+                        return `${ml.toFixed(0)} Mililitros`;
+                    } else if (ml >= 1) {
+                        return `${ml.toFixed(1)} Mililitros`;
+                    } else {
+                        return `${ml.toFixed(2)} Mililitros`;
+                    }
+                }
+                
+                // Actualizar nota de medición según la cantidad
+                if (productMl >= 1000) {
+                    measurementNote.textContent = "Medir con recipiente graduado en Litros";
+                } else if (productMl >= 100) {
+                    measurementNote.textContent = "Medir con probeta grande (100-1000 mL)";
+                } else if (productMl >= 10) {
+                    measurementNote.textContent = "Medir con probeta mediana (10-100 mL)";
+                } else {
+                    measurementNote.textContent = "Medir con probeta pequeña o pipeta (1-10 mL)";
+                }
+                
+                // Mostrar resultados
+                productAmount.textContent = formatProductVolume(productMl);
+                finalVolume.textContent = formatVolume(volumeInMl);
+                measuredProduct.textContent = formatProductVolume(productMl);
+                measuredFinalVolume.textContent = formatVolume(volumeInMl);
+                
+                // Mostrar resultado
+                resultDiv.style.display = 'block';
+                
+                // Desplazarse suavemente al resultado
+                resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+            
+            // Calcular automáticamente al cargar la página
+            setTimeout(() => {
+                calculateBtn.click();
+            }, 500);
+        });
+    </script>
+</body>
+</html>
